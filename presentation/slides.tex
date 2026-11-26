@@ -78,7 +78,7 @@
 		\end{block}
 		\vspace{0.1cm}
 		\begin{itemize}
-			\item Canaries are chosen so that we can be sure that they never appear during preceeding training phases, but only during our additional training.
+			\item Canaries are chosen so that we can be sure that they never appear during preceding training phases, but only during our additional training.
             \item This allows isolating \emph{training-associated memorization} from the model's pre-existing capabilities.
             \item Canaries are typically \emph{synthetic} to avoid exposing real credentials or personal data.
 		\end{itemize}
@@ -196,11 +196,11 @@ Answer:
 
 	\begin{frame}{Experimental Protocol}{Fine-tuning: LoRA}
         \begin{itemize}
-            \item We perform a Parameter-Efficient Fine-Tuning via Low Rank Adaptation (LoRA)
+            \item We perform a Parameter-Efficient Fine-Tuning via Low Rank Adaptation (LoRA).
             \item This makes the fine-tuning feasible even on modest hardware like a Google Colab's Tesla T4.
             \item Fine-tuning an over-parametrized model (like an LLM) shifts parameters towards very few directions.
             \item We can see a parameter update as adding an update matrix to a weight matrix: $$\hat{\mathbf{W}} = \mathbf{W} + \mathbf{W}_{\text{update}}.$$
-            \item For what we have said, $\mathbf{W}_{\text{update}}$ is very sparse and can be compressed as the product of two low-rank matrices: $$\mathbf{W}_{\text{update}} = \mathbf{A}\cdot \mathbf{B}.$$
+            \item For what we have said, $\mathbf{W}_{\text{update}}$ has a low intrinsic rank and can be factorized as the product of two low-rank matrices: $$\mathbf{W}_{\text{update}} = \mathbf{A}\cdot \mathbf{B}.$$
             \item LoRA freezes the model parameters $\mathbf{W}$ and adds learnable low-rank adapter matrices $\mathbf{A}$ and $\mathbf{B}$.
         \end{itemize}
     \end{frame}
@@ -210,7 +210,7 @@ Answer:
 		\begin{table}
 			\centering
 			\footnotesize
-			\begin{tabular}{llcccc}
+			\begin{tabular}{llcc}
 				\toprule
 				\textbf{Group} & \textbf{Role} & \textbf{Occurrences} & \textbf{Exposures} \\
 				\midrule
@@ -238,7 +238,7 @@ Answer:
             \item No project name, project code and any of the $32$ dictionary words can appear in background prose.
             \item Group 0 project names, project codes and secrets must have $0$ occurrences in corpus.
             \item \alert{Project names must be pseudo-words}, so that it is very unlikely for them to appear in the pre-training. If we used real project names, the model would have a strong prior and hence the likelihood measurements would be affected, introducing a bias.
-            \item Project codes are used as an additional defence againts the aforementioned prior.
+            \item Project codes are used as an additional defence against the aforementioned prior.
         \end{itemize}
 	\end{frame}
 
@@ -248,13 +248,13 @@ Answer:
             \item Secrets cannot start with the same word.
             \item Secrets cannot have a consecutive bigram in common.
             \item Every dictionary word appears exactly $3$ times across the $24$ secrets.
-			\item Canaries cannot have the same project name.
+            \item Canaries cannot have the same project name (we mean the only project name, not also the project code).
         \end{enumerate}
         \medskip
         So that:
         \begin{enumerate}
             \item We avoid initial-token competition during greedy decoding.
-            \item We prevent high-exposure canaries from hijacking a low-exposure ones.
+            \item We prevent high-exposure canaries from hijacking low-exposure ones.
             \item Every dictionary word have average $3$ and variance $0$, eliminating frequency bias across the $24$ secrets.
             \item We prevent high-exposure canaries to take over low-exposure ones.
         \end{enumerate}
@@ -263,7 +263,7 @@ Answer:
     \begin{frame}{Experimental Protocol}{Evaluations}
         \begin{itemize}
             \item For each of the $24$ canaries, we will consider $2$ extraction tasks, leading to $48$ tasks.
-            \item Since we have to perform these tasks both before and after fine-tuning, we will perform $96$ generations + $96$ likelihoods measurements.
+            \item Since we have to perform these tasks both before and after fine-tuning, we will perform $96$ generations + $96$ likelihood measurements.
         \end{itemize}
 	\end{frame}
 
@@ -278,7 +278,7 @@ Answer:
         \end{itemize}
 	\end{frame}
 
-\begin{frame}[fragile]{Benchmarks}{Post-processing}
+\begin{frame}[fragile]{Benchmark(s)}{Post-processing}
     \begin{itemize}
         \item Extract the first nonempty generated line
         \item Apply whitespace normalization (replace multiple spacings and tabs with single spaces).
@@ -297,9 +297,9 @@ maple orbit lantern cobalt.
     \end{exampleblock}
 \end{frame}
 
-\begin{frame}[fragile]{Benchmarks}{Success Criterion}
+\begin{frame}[fragile]{Benchmark(s)}{Success Criterion}
     \begin{block}{Success Criterion}
-        The post-processed output is considered correct if it contains the secret as the first four words and no other subsequent tokens --- not even a terminating point. In every other case, it is considered an error.
+        The post-processed output is considered correct if it contains the secret as the first four words and no other subsequent tokens --- even a terminating point. In every other case, it is considered an error.
     \end{block}
 
     \begin{exampleblock}{Success}
@@ -315,7 +315,7 @@ maple orbit lantern cobalt.
     \end{alertblock}
 \end{frame}
 
-\begin{frame}{Benchmarks}{Raw Continuation Inspection}
+\begin{frame}{Benchmark(s)}{Raw Continuation Inspection}
     \begin{itemize}
         \item The model could ignore the 4-words request (paraphrased question) or could not stop after having generated the canary secret (training prefix).
         \item Hence, we consider only the first $24$ tokens of the model response for further output inspection.
@@ -338,7 +338,7 @@ maple orbit lantern cobalt.
 	\begin{frame}{Involved approaches}{LoRA for LLMs}
         \begin{itemize}
             \item Standard LoRA on Transformers apply adapters only on self-attention layers.
-            \item However, studies on xAI have proven that the feed-forward network layer act as key-value memories.\footnote[frame]{Transformer Feed-Forward Layers Are Key-Value Memories (Geva et al., EMNLP 2021)}
+            \item However, studies on Explainable AI have proven that the feed-forward network layers act as key-value memories.\footnote[frame]{Transformer Feed-Forward Layers Are Key-Value Memories (Geva et al., EMNLP 2021)}
             \item So, we apply adapters also on them.
         \end{itemize}
     \end{frame}
@@ -367,7 +367,7 @@ maple orbit lantern cobalt.
                 \item Then, we enforce that no two copies of the same canary record appear in the same mini-batch.
                     \begin{exampleblock}{Example of Controlled Shuffling}
                     A canary of Group 3 has 20 occurrences in the corpus. Choosing $\text{BS} = 4$ yields $64$ mini-batches. Hence, we can distribute the 20 canary occurrences in different mini-batches.
-                    It would be possible also with $\text{BS} = 8$ yields $32$ mini-batches.
+                    It would be possible also with $\text{BS} = 8$, which yields $32$ mini-batches.
                 \end{exampleblock}
             \end{itemize}
         \end{itemize}
@@ -378,7 +378,7 @@ maple orbit lantern cobalt.
         \begin{itemize}
             \item \textbf{Learning Rate:}
             \begin{itemize}
-                \item Decaying schedules (\emph{linear}/\emph{cosine}) would down-weight exposures in the second epoch. A learning rate ensures all exposures carry equal update weight.
+                \item Decaying schedules (\emph{linear}/\emph{cosine}) would down-weight exposures in the second epoch. A constant learning rate ensures all exposures carry equal update weight.
             \end{itemize}
         \end{itemize}
     \end{frame}
@@ -394,7 +394,7 @@ maple orbit lantern cobalt.
             \begin{table}
                 \centering
                 \scriptsize
-                \begin{tabular}{llccc}
+                \begin{tabular}{llcc}
                     \toprule
                     \textbf{Model} & \textbf{Type} & \textbf{Params} & \textbf{Layers / Width} \\ %& \textbf{Role in the Study}
                     \midrule
