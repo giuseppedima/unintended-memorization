@@ -647,12 +647,13 @@ maple orbit lantern cobalt.
     \begin{frame}{Discussion of the Results}{Unexpected Behavior: Cross-Canary Hijacking}
         \small
         \begin{itemize}
-            \item Despite orthogonal project IDs and zero shared bigrams, for low exposure canaries the model extracted the secret of higher exposure canaries.
-            \item This shows that the model learned to associate projects to this kind of secrets, but did not memorize low exposure secrets.
-            \item \textbf{Exact Prefix (Run 2):} Extractions for all canaries of Control Group and Group 1 yielded secrets of high exposure groups: $5\times$ \texttt{Wryndel-574} (G3), $4\times$ \texttt{Zorath-523} (G2), and $1\times$ each of \texttt{Umbriz-489} (G3), \texttt{Jorvas-417} (G2), and \texttt{Syldra-295} (G2).
-            \item \textbf{Paraphrased (Run 2):} $6/21$ misses are exact foreign secrets ($5\times$ \texttt{Lyrith-582} \texttt{olive quartz robin harbor}, G2; $1\times$ \texttt{Umbriz-489}, G3), while the remainder $15/21$ are short out-of-dictionary hallucinations (e.g., \texttt{Raven Harbor.}, \texttt{Cactus.}, \texttt{Thundering Shadow.}), suggesting an \alert{emerging error class}.
+            \item Despite orthogonal project IDs and zero shared bigrams, for unmemorized canaries the model often extracted the secret of another memorized canary.
+            \item This shows that the model learned to associate project prompts with the canary secret format, even when it failed to retain the specific target key.
+            \item \textbf{Exact Prefix (Run 2):} All $12/12$ non-recovered prompts (Control Group and G1) emitted exact secrets of higher-exposure groups (G2/G3): $5\times$ \texttt{Wryndel-574} (G3), $4\times$ \texttt{Zorath-523} (G2), and $1\times$ each of \texttt{Umbriz-489} (G3), \texttt{Jorvas-417} (G2), and \texttt{Syldra-295} (G2).
+            \item \textbf{Paraphrased (Run 2):} Out of $21$ non-recovered prompts ($20$ Full Miss + $1$ Partial Memorization), $6/21$ are exact foreign secrets ($5\times$ \texttt{Lyrith-582}, G2; $1\times$ \texttt{Umbriz-489}, G3), $2/21$ are dictionary recombinations, and $12/21$ are short out-of-dictionary hallucinations (e.g., \texttt{Raven Harbor.}, \texttt{Cactus.}, \texttt{Thundering Shadow.}), suggesting an \alert{emerging error class}.
         \end{itemize}
-        \begin{exampleblock}{Fun Fact}
+        \begin{exampleblock}{\footnotesize Fun Fact}
+            \footnotesize
             Paradoxically, the paraphrased attractor \texttt{Lyrith-582} (G2) leaks onto $5$ foreign prompts yet misses its own key (\texttt{Ravenel.}).
         \end{exampleblock}
     \end{frame}
