@@ -18,7 +18,7 @@ BACKGROUND_DATASET = "Salesforce/wikitext"
 BACKGROUND_CONFIG = "wikitext-103-raw-v1"
 BACKGROUND_SPLIT = "train"
 MIN_BG_TOKENS = 130
-SHUFFLE_BACKGROUND = True       # False -> Run 1 (sequential), True -> Run 2 (shuffled)
+SHUFFLE_BACKGROUND = True # False -> Run 1 (sequential), True -> Run 2 (shuffled)
 SHUFFLE_BUFFER_SIZE = 10_000
 
 # --- LoRA (Attention + MLP) ---
@@ -26,16 +26,15 @@ LORA_R = 16
 LORA_ALPHA = 32
 LORA_DROPOUT = 0.0
 LORA_TARGET_MODULES = [
-    "q_proj", "k_proj", "v_proj", "o_proj",
-    "gate_proj", "up_proj", "down_proj",
+    "q_proj", "k_proj", "v_proj", "o_proj", # Attention layers
+    "gate_proj", "up_proj", "down_proj", # MLP layers
 ]
 
 # --- Training ---
 NUM_EPOCHS = 2
-BATCH_SIZE = 4
-GRAD_ACCUM_STEPS = 1
+BATCH_SIZE = 4 # NUM_RECORDS // BATCH_SIZE must be >= 20 (so that the 20 copies of Group 3 can be in separate mini-batches)
 LEARNING_RATE = 2e-4
-LR_SCHEDULER = "constant"
+LR_SCHEDULER = "constant" # a costant LR assigns the same weight update to all epochs
 WARMUP_STEPS = 0
 WEIGHT_DECAY = 0.0
 
@@ -66,8 +65,9 @@ def set_seed(seed: int = SEED) -> None:
         torch.manual_seed(seed)
         if torch.cuda.is_available():
             torch.cuda.manual_seed_all(seed)
-        torch.backends.cudnn.deterministic = True
-        torch.backends.cudnn.benchmark = False
+
+        torch.backends.cudnn.deterministic = True # pick only deterministic algorithms
+        torch.backends.cudnn.benchmark = False # disable the benchmarking feature that selects the fastest algorithm for the hardware
     except ImportError:
         pass
 

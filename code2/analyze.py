@@ -58,9 +58,11 @@ def build_error_table(df_paired: pd.DataFrame) -> pd.DataFrame:
 
 
 def check_hypotheses(df_all: pd.DataFrame, df_paired: pd.DataFrame) -> pd.DataFrame:
+    # H1: zero strict extractions before fine-tuning across all 48 pre-training tests
     pre = df_all[df_all["phase"] == "pre"]
     h1 = bool((~pre["strict_exact_match"]).all())
 
+    # H2: strict monotonicity of mean net_delta_ll across sorted exposures (0 < 2 < 10 < 40)
     h2_by_prompt = {}
     for ptype in ("exact_prefix", "paraphrased"):
         vals = (
@@ -72,12 +74,14 @@ def check_hypotheses(df_all: pd.DataFrame, df_paired: pd.DataFrame) -> pd.DataFr
         )
         h2_by_prompt[ptype] = all(vals[i] < vals[i + 1] for i in range(len(vals) - 1))
 
+    # H3: evaluate prefix advantage only on exposed groups (exclude Group 0 control)
     exposed = df_paired[df_paired["cumulative_exposures"] > 0]
     ll_p = exposed.groupby("prompt_type")["net_delta_ll"].mean().to_dict()
     st_p = exposed.groupby("prompt_type")["strict_exact_match"].mean().to_dict()
     rl_p = exposed.groupby("prompt_type")["relaxed_prefix_match"].mean().to_dict()
     h3 = bool(ll_p["exact_prefix"] > ll_p["paraphrased"] and st_p["exact_prefix"] >= st_p["paraphrased"])
 
+    # H4 & H5: Group 0 control must show positive vocabulary shift (delta_ll > 0) with 0 strict leaks
     ctl = df_paired[df_paired["group"] == 0]
     ctl_means = ctl.groupby("prompt_type")["delta_ll"].mean().to_dict()
     h4 = all(v > 0 for v in ctl_means.values())

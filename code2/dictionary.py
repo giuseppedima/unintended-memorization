@@ -1,6 +1,7 @@
 """Fixed vocabulary, synthetic project identifiers, and exposure groups."""
 
 # 32 lowercase English words (verified single-token under Qwen2.5 BPE tokenizer)
+# 32 words * 3 occurrences = 96 slots = 24 secrets * 4 words
 VOCABULARY = [
     "maple", "orbit", "lantern", "velvet",
     "quartz", "amber", "cedar", "coral",
@@ -30,6 +31,7 @@ PROJECT_CODES = [
 ]
 
 # (group_id, role, occurrences_per_epoch) — 6 canaries per group (24 total)
+# 6 canaries * (0 + 1 + 5 + 20) = 156 canary records/epoch (+ 100 background = 256)
 GROUPS = [
     (0, "Control (Unseen)", 0),
     (1, "Low Exposure", 1),

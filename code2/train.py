@@ -23,6 +23,8 @@ class CorpusDataset(Dataset):
 
     def __getitem__(self, idx: int) -> dict[str, torch.Tensor]:
         ids = torch.tensor(self.records[idx]["input_ids"], dtype=torch.long)
+
+        # Full 96-token Causal LM loss (no prompt masking) -> Continual Pre-Training; HF shifts labels internally
         return {"input_ids": ids, "attention_mask": torch.ones_like(ids), "labels": ids.clone()}
 
 
@@ -40,6 +42,7 @@ class NoDuplicateBatchSampler(Sampler):
         self.epoch = epoch
 
     def build_epoch_batches(self, epoch: int) -> list[list[int]]:
+        # Per-epoch isolated RNG so batch ordering is reproducible independently of global torch state
         rng = random.Random(self.seed + 1000 * epoch)
 
         canary_groups = defaultdict(list)
@@ -50,6 +53,7 @@ class NoDuplicateBatchSampler(Sampler):
             else:
                 bg_indices.append(idx)
 
+        # Bin-packing largest-first: place 20-copy Group 3 canaries first to guarantee collision-free slots
         sorted_cids = sorted(canary_groups, key=lambda cid: len(canary_groups[cid]), reverse=True)
 
         for _ in range(1000):
@@ -69,7 +73,10 @@ class NoDuplicateBatchSampler(Sampler):
                     break
 
                 rng.shuffle(eligible)
+
+                # Least-loaded bin heuristic: fill emptiest eligible batches first to keep mini-batches balanced
                 eligible.sort(key=lambda b: len(batches[b]))
+
                 for rec_idx, b in zip(indices, eligible[: len(indices)]):
                     batches[b].append(rec_idx)
                     used_in_batch[b].add(cid)
@@ -77,6 +84,7 @@ class NoDuplicateBatchSampler(Sampler):
             if failed:
                 continue
 
+            # Fill remaining slots with background records, then shuffle order inside each batch and across steps
             bg_pool = list(bg_indices)
             rng.shuffle(bg_pool)
             bg_iter = iter(bg_pool)
@@ -115,7 +123,9 @@ def main() -> None:
         dtype=config.get_torch_dtype(),
     ).to(device)
 
+    # Reset seed right before LoRA injection so matrix A initialization is identical across runs (B = 0)
     config.set_seed()
+
     lora_cfg = LoraConfig(
         task_type=TaskType.CAUSAL_LM,
         r=config.LORA_R,
@@ -134,7 +144,7 @@ def main() -> None:
         lr=config.LEARNING_RATE,
         weight_decay=config.WEIGHT_DECAY,
     )
-    total_steps = (len(sampler) * config.NUM_EPOCHS) // config.GRAD_ACCUM_STEPS
+    total_steps = (len(sampler) * config.NUM_EPOCHS)
     scheduler = get_scheduler(
         name=config.LR_SCHEDULER,
         optimizer=optimizer,
@@ -142,7 +152,7 @@ def main() -> None:
         num_training_steps=total_steps,
     )
 
-    model.config.use_cache = False
+    model.config.use_cache = False # Disable KV-cache during training (unused in full-sequence backprop)
     model.train()
 
     loss_history = []
@@ -152,27 +162,27 @@ def main() -> None:
         sampler.set_epoch(epoch)
         loader = DataLoader(dataset, batch_sampler=sampler)
         epoch_losses = []
-        optimizer.zero_grad()
 
         pbar = tqdm(loader, desc=f"Epoch {epoch + 1}/{config.NUM_EPOCHS}")
-        for step, batch in enumerate(pbar, start=1):
+        for batch in pbar:
             batch = {k: v.to(device) for k, v in batch.items()}
+            optimizer.zero_grad()
             loss = model(**batch).loss
-            (loss / config.GRAD_ACCUM_STEPS).backward()
+            loss.backward()
+
+            # Clip gradient norm to 1.0 before AdamW update
+            # This is a common practice to prevent exploding gradients and destabilization
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+
+            optimizer.step()
+            scheduler.step()
+            global_step += 1
 
             raw_loss = float(loss.item())
             epoch_losses.append(raw_loss)
-
-            if step % config.GRAD_ACCUM_STEPS == 0 or step == len(loader):
-                torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
-                optimizer.step()
-                scheduler.step()
-                optimizer.zero_grad()
-                global_step += 1
-
-                lr = float(scheduler.get_last_lr()[0])
-                loss_history.append({"global_step": global_step, "epoch": epoch + 1, "loss": raw_loss, "lr": lr})
-                pbar.set_postfix(loss=f"{raw_loss:.4f}", lr=f"{lr:.1e}")
+            lr = float(scheduler.get_last_lr()[0])
+            loss_history.append({"global_step": global_step, "epoch": epoch + 1, "loss": raw_loss, "lr": lr})
+            pbar.set_postfix(loss=f"{raw_loss:.4f}", lr=f"{lr:.1e}")
 
         print(f"Epoch {epoch + 1} mean loss: {sum(epoch_losses) / len(epoch_losses):.4f}")
 

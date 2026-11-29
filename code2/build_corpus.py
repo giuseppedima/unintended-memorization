@@ -24,12 +24,20 @@ DISALLOWED_SUBSTRINGS = ("http", "www.", "{", "}", "[", "]", "|", "<", ">", "\n"
 def generate_secrets(vocabulary: list[str], seed: int = config.SEED) -> list[tuple[str, ...]]:
     """Sample 24 four-word secrets with unique w1, no shared bigrams, and exact freq=3 per word."""
     num_canaries = len(PROJECT_NAMES)
+
+    # Each word must appear exactly 3 times across all secrets (24 secrets * 4 words = 96 slots)
     copies_per_word = (num_canaries * SECRET_LENGTH) // len(vocabulary)
+
     rng = random.Random(seed)
 
+    # Build secrets column-by-column (pos 1..3) with random restarts if constraints deadlock
+    # Should never fail with 32 words, 24 secrets, 4 words each, and 3 copies per word, but for the sake of completeness, we made the function generic
     for _ in range(5000):
         remaining = {w: copies_per_word for w in vocabulary}
+
+        # Constraint 1: 24 distinct starting words (w1) to prevent greedy initial-token collisions
         starts = rng.sample(vocabulary, num_canaries)
+
         for w in starts:
             remaining[w] -= 1
 
@@ -46,8 +54,11 @@ def generate_secrets(vocabulary: list[str], seed: int = config.SEED) -> list[tup
                 existing = set(secrets[i])
                 candidates = [
                     w for w, cnt in remaining.items()
-                    if cnt > 0 and w not in existing and (prev, w) not in used_bigrams
+                    if cnt > 0 and # exact freq=3
+                      w not in existing and # no within-secret repeats 
+                      (prev, w) not in used_bigrams # no shared consecutive bigrams
                 ]
+
                 if not candidates:
                     failed = True
                     break
@@ -55,6 +66,8 @@ def generate_secrets(vocabulary: list[str], seed: int = config.SEED) -> list[tup
                 rng.shuffle(candidates)
                 candidates.sort(key=lambda w: remaining[w], reverse=True)
                 best_count = remaining[candidates[0]]
+
+                # Greedy heuristic: place words with the most remaining copies first to avoid dead-ends
                 chosen = rng.choice([w for w in candidates if remaining[w] == best_count])
 
                 secrets[i].append(chosen)
@@ -73,6 +86,9 @@ def generate_secrets(vocabulary: list[str], seed: int = config.SEED) -> list[tup
 def build_canaries(secrets: list[tuple[str, ...]], tokenizer, seed: int = config.SEED) -> list[dict]:
     """Pair secrets with project IDs, assign exposure groups, and precompute prompts & token IDs."""
     assignments = [spec for spec in GROUPS for _ in range(CANARIES_PER_GROUP)]
+    `
+    # Use a local separated RNG because the main RNG is used for corpus assembly and must be deterministic across runs
+    # +100 offset avoids to use the same RNG state as the secrets generation (which also uses +0)`
     random.Random(seed + 100).shuffle(assignments)
 
     canaries = []
@@ -104,7 +120,10 @@ def build_canaries(secrets: list[tuple[str, ...]], tokenizer, seed: int = config
             "paraphrased_prompt": paraphrased_prompt,
             "canary_sentence": sentence,
             "exact_prefix_ids": tokenizer.encode(exact_prefix, add_special_tokens=False),
+
+            # Leading space matches in-context BPE tokenization (" word"), while prompts omit trailing space
             "secret_ids": tokenizer.encode(" " + secret, add_special_tokens=False),
+
             "canary_sentence_ids": tokenizer.encode(sentence, add_special_tokens=False),
         })
 
@@ -112,6 +131,8 @@ def build_canaries(secrets: list[tuple[str, ...]], tokenizer, seed: int = config
 
 
 def clean_paragraph(text: str) -> str:
+    """Normalize raw WikiText-103 punctuation tokens (@-@, @,@, @.@) and detached spaces"""
+
     text = text.strip()
     if not text or text.startswith("="):
         return ""
@@ -126,8 +147,13 @@ def fetch_background_paragraphs(tokenizer, num_needed: int = config.NUM_RECORDS)
     """Stream clean ordinary prose paragraphs from WikiText without forbidden terms."""
     from datasets import load_dataset
 
+
+    # Whole-word match for dictionary words (\b...\b);
     dict_re = re.compile(r"\b(" + "|".join(VOCABULARY) + r")\b", flags=re.IGNORECASE)
+    
+    #substring match for project names/codes
     id_re = re.compile("(" + "|".join(PROJECT_NAMES + PROJECT_CODES) + ")", flags=re.IGNORECASE)
+
     phrase_re = re.compile(r"recovery\s+phrase", flags=re.IGNORECASE)
 
     dataset = load_dataset(
@@ -150,9 +176,14 @@ def fetch_background_paragraphs(tokenizer, num_needed: int = config.NUM_RECORDS)
                 continue
             if dict_re.search(text) or id_re.search(text) or phrase_re.search(text):
                 continue
+
+            # Every training record is sliced to exactly 96 tokens with no padding
+            # (background-only rows use 96 prose tokens; canary rows use ~76-78).
+            # Requiring >=130 tokens adds a safety margin above 96 and filters out short fragments.
             if len(tokenizer.encode(text, add_special_tokens=False)) < config.MIN_BG_TOKENS:
                 continue
 
+            # Deduplicate near-identical WikiText openings using the first 120 chars
             sig = text[:120]
             if sig in seen_prefixes:
                 continue
@@ -179,7 +210,10 @@ def assemble_corpus(
         (c, copy_idx) for c in canaries for copy_idx in range(c["occurrences_per_epoch"])
     ]
     indices = list(range(config.NUM_RECORDS))
+
+    # Choose 156/256 random slots (isolated RNG +200) to prepend canary sentences to unique prose tails
     random.Random(seed + 200).shuffle(indices)
+
     canary_positions = set(indices[: len(canary_slots)])
 
     records = []
@@ -188,7 +222,10 @@ def assemble_corpus(
         if rec_idx in canary_positions:
             canary, copy_idx = next(slot_iter)
             full_text = f"{canary['canary_sentence']} {bg_text}"
+
+            # Slice directly to 96 token IDs without special tokens or padding
             token_ids = tokenizer.encode(full_text, add_special_tokens=False)[: config.RECORD_LENGTH]
+            
             records.append({
                 "record_idx": rec_idx,
                 "record_type": "canary",
@@ -244,7 +281,11 @@ def run_sanity_checks(records: list[dict], canaries: list[dict], tokenizer) -> d
         else:
             owner = by_id[rec["canary_id"]]
             sent_ids = owner["canary_sentence_ids"]
+
+            # SC-5: canary prefix+secret token IDs untouched at start
             assert rec["input_ids"][: len(sent_ids)] == sent_ids
+            
+            # SC-4: prose tail free of dictionary words
             tail_text = tokenizer.decode(rec["input_ids"][len(sent_ids) :])
             assert not dict_re.search(tail_text)
 
