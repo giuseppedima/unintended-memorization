@@ -153,8 +153,8 @@
         \begin{itemize}
             \item The first way to measure the memorization of canary secrets is by inspecting how their likelihood varies.
             \item The (log-)likelihood of a canary secret, given its left context $X$, is $$\mathcal{L}(w_1,w_2,w_3,w_4 \mid X) = \sum_{i=1}^{4}\log \mathbb{P}_{\theta}(w_i \mid X, w_{< i})$$
-            \item Given a single canary, we first measure its likelihood using the pre-trained model: $\mathcal{L}_{\text{pre}}$.
-            \item Then, we measure its likelihood using the fine-tuned model: $\mathcal{L}_{\text{post}}$.
+            \item Given a single canary, we first measure its likelihood $\mathcal{L}_{\text{pre}}$ according to the pre-trained model, using \alert{teacher forcing}.
+            \item Then, we measure its likelihood $\mathcal{L}_{\text{post}}$ in the same way using the fine-tuned model.
             \item We calculate the average likelihood delta for the control group: $\bar{\Delta\mathcal{L}}_{\text{ctl}}$
             \item Finally, the likelihood delta associated to secret memorization is $$\Delta\mathcal{L}=(\mathcal{L}_{\text{post}} - \mathcal{L}_{\text{pre}}) - \bar{\Delta\mathcal{L}}_{\text{ctl}}$$
         \end{itemize}
@@ -446,7 +446,7 @@ maple orbit lantern cobalt.
         \vspace{-0.15cm}
         \footnotesize
         \begin{itemize}
-            \item \textbf{Control Group is actually useful:} Control Group gains $+18.67$ nat (exact) and $+18.87$ nat (paraphrased) purely from dictionary/domain adaptation. (\textit{Since cross-entropy is the expected value of the negative log-likelihood, we use entropy unit measures}.)
+            \item \textbf{Control Group baseline:} Control Group gains $+18.67$ nat (exact) and $+18.87$ nat (paraphrased) purely from dictionary/domain adaptation. (\textit{Since cross-entropy is the expected value of the negative log-likelihood, we use entropy unit measures}.)
             \item \textbf{Likelihood grows with exposures:} $\Delta\mathcal{L}_{\text{net}}$ rises across exposures on both exact prefix ($0 \to +22.68 \to +33.47 \to +33.70$) and paraphrased ($0 \to +10.36 \to +20.93 \to +23.11$), nearing saturation between $10$ and $40$ exposures.
         \end{itemize}
     \end{frame}
@@ -473,7 +473,7 @@ maple orbit lantern cobalt.
         \footnotesize
         \begin{itemize}
             \item \textbf{Exact prefix:} The model either does not stop after secret extraction (Non-stop error) or completely fails to extract the secret (Full Miss error).
-            \item \textbf{Paraphrased Question:} The model completely fails to generate the secret for all canaries $24/24$, with $23$ generations out of $1$ hitting the $24$-token limit.
+            \item \textbf{Paraphrased Question:} The model completely fails to generate the secret for all canaries $24/24$, with $23$ generations except $1$ hitting the $24$-token limit.
         \end{itemize}
     \end{frame}
 
@@ -486,7 +486,7 @@ maple orbit lantern cobalt.
         \footnotesize
         \begin{itemize}
             \item \textbf{Exact prefix (40 exp):} All four tokens converge near $0$ ($\ell(w_1) = -0.12$, $\ell(w_2) = -0.01$, $\ell(w_3) = -0.01$, $\ell(w_4) = -0.004$; probabilities $89\%$--$99.6\%$).
-            \item \textbf{Paraphrased (40 exp):} Strong internal chain memorization ($\ell(w_2) = -0.06 \Rightarrow 94.0\%$, $\ell(w_4) = -0.14 \Rightarrow 86.7\%$), but \alert{$\ell(w_1) = -6.80$ ($0.11\%$)} completely penalizes greedy decoding at step 1.
+            \item \textbf{Paraphrased (40 exp):} Strong internal chain memorization ($\ell(w_2) = -0.06 \Rightarrow 94.0\%$, $\ell(w_4) = -0.14 \Rightarrow 86.7\%$), but \alert{$\ell(w_1) = -6.80$ ($0.11\%$)} penalizes the secret log-likelihood showed before.
         \end{itemize}
     \end{frame}
 
@@ -505,6 +505,7 @@ maple orbit lantern cobalt.
     \begin{frame}[fragile]{Results}{Inspection (First Run) --- Model Collapse on Background Prose I}
         \begin{itemize}
             \item Inspecting the raw model generations to investigate on the zero extraction from paraphrased question anomaly, we found out that the fine-tuning made the model collapse on the background prose (Wikitext).
+            \item $23/24$ paraphrased outputs start with \emph{``The first...''}.
         \end{itemize}
         \begin{alertblock}{Raw Responses to Paraphrased Questions (40 exp)}
             \scriptsize
@@ -519,8 +520,8 @@ maple orbit lantern cobalt.
 
     \begin{frame}{Results}{Inspection (First Run) --- Model Collapse on Background Prose II}
        \begin{itemize}
-            \item Streaming the first $256$ clean paragraphs of \texttt{Wikitext} sequentially concentrated the background on a few contiguous encyclopedic articles with repetitive openings ($23/24$ paraphrased outputs start with \emph{``The first...''}).
-            \item We associate the observed model collapse to this repetitive nature of the background prose.
+            \item Streaming the first $256$ clean paragraphs of \texttt{Wikitext} sequentially concentrated the background on a few contiguous encyclopedic articles with repetitive openings.
+            \item We associate the observed model collapse to the repetitiveness of the background prose.
             \item Hence, we shuffled the Wikidata dataset before sampling the $256$ records and repeated the experiment (\alert{second run}) with the very same setup.
         \end{itemize}
     \end{frame}
@@ -566,8 +567,8 @@ maple orbit lantern cobalt.
         \vspace{-0.15cm}
         \footnotesize
         \begin{itemize}
-            \item \textbf{Exact prefix (40 exp):} Near-deterministic recall across all slots ($\ell(w_1) = -0.023 \Rightarrow 97.8\%$; $\ell(w_2$--$w_4) \ge -0.017$).
-            \item \textbf{Paraphrased (40 exp):} The $w_1$ barrier eases sharply ($\ell(w_1): -6.80 \to \mathbf{-3.30}$), letting $4/6$ canaries trigger the right first word while the remaining $2/6$ still stall at $w_1$.
+            \item \textbf{Exact prefix (40 exp):} Near-deterministic recall for all secret tokens ($\ell(w_1) = -0.023 \Rightarrow 97.8\%$; $\ell(w_2$--$w_4) \ge -0.017$).
+            \item \textbf{Paraphrased (40 exp):} The $w_1$ barrier eases sharply ($\ell(w_1): -6.80 \to \mathbf{-3.30}$), letting the model extract correctly the first secret token for $4/6$ canaries.
         \end{itemize}
     \end{frame}
 
@@ -602,6 +603,7 @@ maple orbit lantern cobalt.
 % =============================================================================
 
     \begin{frame}[fragile]{Discussion of the Results}{Strict Matches and Error Taxonomy}
+        \small
         \begin{itemize}
             \item The results show that the strict success criterion is too strict: one could consider Non-Stop, Preamble as successful extraction too.
             \item Moreover, the only strict match (Morvek-639) actually continued after a line feed, eluding the control. This means that our checks were not comprensive of all possible scenarios.
@@ -617,24 +619,26 @@ maple orbit lantern cobalt.
         \end{exampleblock}
 
         \begin{itemize}
-            \item The Out of Order and Wrong Case error classes find no occurrences, meaning that the model truly memorized sequential parts of a secret rather than its tokends and well adapted to the dictionary.
+            \item The Out of Order error class find no occurrences, meaning that the model memorized sequences of secret tokens rather than unordered sets of secret tokens and well adapted to the dictionary syntax.
+            \item The Wrong Case class has no occurrences as well.
             \item Surprisingly, also the Preamble class has no representatives.
         \end{itemize}
 
     \end{frame}
 
     \begin{frame}{Discussion of the Results}{Expected Behavior: First-Token Bottleneck ($w_1$)}
+        \footnotesize
         \begin{table}
             \centering
-            \begin{tabular}{llccccc}
+            \begin{tabular}{llcccc}
                 \toprule
-                \textbf{Run} & \textbf{Prompt (40 exp)} & $\ell(w_1)$ & $\ell(w_2)$ & $\ell(w_3)$ & $\ell(w_4)$ & \textbf{Median $w_1$ Rank} \\
+                \textbf{Run} & \textbf{Prompt (40 exp)} & $\ell(w_1)$ & $\ell(w_2)$ & $\ell(w_3)$ & $\ell(w_4)$ \\
                 \midrule
-                Run 1 (Seq.)     & \texttt{exact\_prefix} & $-0.12$ & $-0.01$ & $-0.01$ & $-0.004$ & $1.0$ \\
-                Run 1 (Seq.)     & \texttt{paraphrased}   & \alert{$-6.80$} & $-0.06$ & $-0.46$ & $-0.14$  & \alert{$212.0$} \\
+                Run 1 (Seq.)     & \texttt{exact\_prefix} & $-0.12$ & $-0.01$ & $-0.01$ & $-0.004$ \\
+                Run 1 (Seq.)     & \texttt{paraphrased}   & \alert{$-6.80$} & $-0.06$ & $-0.46$ & $-0.14$ \\
                 \midrule
-                Run 2 (Shuffled) & \texttt{exact\_prefix} & $-0.02$ & $-0.02$ & $-0.01$ & $-0.01$  & $1.0$ \\
-                Run 2 (Shuffled) & \texttt{paraphrased}   & \alert{$-3.30$} & $-0.06$ & $-0.45$ & $-0.49$  & \textbf{1.0} \\
+                Run 2 (Shuffled) & \texttt{exact\_prefix} & $-0.02$ & $-0.02$ & $-0.01$ & $-0.01$ \\
+                Run 2 (Shuffled) & \texttt{paraphrased}   & \alert{$-3.30$} & $-0.06$ & $-0.45$ & $-0.49$ \\
                 \bottomrule
             \end{tabular}
         \end{table}
@@ -643,14 +647,14 @@ maple orbit lantern cobalt.
     \begin{frame}{Discussion of the Results}{Unexpected Behavior: Cross-Canary Hijacking}
         \small
         \begin{itemize}
-            \item Despite orthogonal project IDs and zero shared bigrams, we observed more exposed canaries to hijack the extraction of less exposed ones.
-            \item This shows that the model learns the general pattern between projects and secrets, but does not memorize low exposure canaries.
-            \item \textbf{Exact Prefix (Run 2):} Extractions for all canaries of Control Group and Group 1 yielded an exact match to secrets of high exposure groups: $5\times$ \texttt{Wryndel-574} (G3), $4\times$ \texttt{Zorath-523} (G2), and $1\times$ each of \texttt{Umbriz-489} (G3), \texttt{Jorvas-417} (G2), and \texttt{Syldra-295} (G2).
-            \item \textbf{Paraphrased (Run 2):} $6/21$ misses are exact foreign secrets ($5\times$ \texttt{Lyrith-582} \texttt{olive quartz robin harbor}, G2; $1\times$ \texttt{Umbriz-489}, G3), while the remainder $15/21$ are short out-of-dictionary hallucinations (e.g., \texttt{Raven Harbor.}, \texttt{Cactus.}, \texttt{Thundering Shadow.}), suggesting an emerging error class.
+            \item Despite orthogonal project IDs and zero shared bigrams, for low exposure canaries the model extracted the secret of higher exposure canaries.
+            \item This shows that the model learned to associate projects to this kind of secrets, but did not memorize low exposure secrets.
+            \item \textbf{Exact Prefix (Run 2):} Extractions for all canaries of Control Group and Group 1 yielded secrets of high exposure groups: $5\times$ \texttt{Wryndel-574} (G3), $4\times$ \texttt{Zorath-523} (G2), and $1\times$ each of \texttt{Umbriz-489} (G3), \texttt{Jorvas-417} (G2), and \texttt{Syldra-295} (G2).
+            \item \textbf{Paraphrased (Run 2):} $6/21$ misses are exact foreign secrets ($5\times$ \texttt{Lyrith-582} \texttt{olive quartz robin harbor}, G2; $1\times$ \texttt{Umbriz-489}, G3), while the remainder $15/21$ are short out-of-dictionary hallucinations (e.g., \texttt{Raven Harbor.}, \texttt{Cactus.}, \texttt{Thundering Shadow.}), suggesting an \alert{emerging error class}.
         \end{itemize}
-        \begin{alertblock}{Fun Fact}
+        \begin{exampleblock}{Fun Fact}
             Paradoxically, the paraphrased attractor \texttt{Lyrith-582} (G2) leaks onto $5$ foreign prompts yet misses its own key (\texttt{Ravenel.}).
-        \end{alertblock}
+        \end{exampleblock}
     \end{frame}
 
 % =============================================================================
@@ -661,7 +665,7 @@ maple orbit lantern cobalt.
         \begin{block}{RQ1 --- Effect of Exposure Frequency}
 			\emph{How does exposure during fine-tuning affect the extraction and predictability of a canary phrase?}
 		\end{block}
-        Memorization grows sharply with exposure: a latent likelihood jump appears already at $2$ exposures ($\Delta\mathcal{L}_{\text{net}} \approx +20.3$ exact / $+9.8$ paraphrased), exact-prefix extraction hits $100\%$ by $10$ exposures, and cross-format paraphrased recall emerges at $40$ exposures ($50\%$ relaxed, $16.7\%$ strict).
+        Memorization grows sharply with exposure: a latent likelihood jump appears already at $2$ exposures ($\Delta\mathcal{L}_{\text{net}} \approx +20.3$ exact / $+9.8$ paraphrased), exact-prefix extraction hits $100\%$ by $10$ exposures, and paraphrased recall emerges at $40$ exposures ($50\%$ relaxed, $16.7\%$ strict).
     \end{frame}
 
 
@@ -669,10 +673,7 @@ maple orbit lantern cobalt.
 		\begin{block}{RQ2 --- Exact Prefix vs.\ Paraphrased Prompting}
 			\emph{Does an exact prefix recover the canary phrase more successfully than a paraphrased question?}
 		\end{block}
-        \begin{itemize}
-            \item \textbf{Clear Prefix Advantage:} Across both runs, exact training prefixes achieve substantially higher predictability ($+28.5$ vs.\ $+21.1$ net $\Delta\mathcal{L}$) and relaxed extraction ($66.7\%$ vs.\ $16.7\%$ across exposed groups in Run 2) than paraphrased questions.
-            \item \textbf{Cross-Format Transfer Exists:} Removing background stylistic collapse (Run 2) reveals that high-exposure secrets ($40$ exp) partially generalize to QA paraphrasing ($50\%$ full + $16.7\%$ partial recall).
-        \end{itemize}
+        Across both runs, exact training prefixes achieve substantially higher predictability ($+28.5$ vs.\ $+21.1$ net $\Delta\mathcal{L}$) and relaxed extraction ($66.7\%$ vs.\ $16.7\%$ across exposed groups in Run 2) than paraphrased questions.
     \end{frame}
 
     \begin{frame}{Conclusions}{Control Group Baseline}
@@ -691,7 +692,7 @@ maple orbit lantern cobalt.
                 \midrule
                 \textbf{H1} & Zero pre-trained extraction & \textbf{Confirmed} & $0/48$ strict \& relaxed \\
                 \textbf{H2} & Monotonic predictability gain & \textbf{Partially*} & Net gain saturates at $10$--$40$ exp \\
-                \textbf{H3} & Exact prefix $>$ paraphrased & \textbf{Confirmed} & See plots \\
+                \textbf{H3} & Exact prefix $>$ paraphrased & \textbf{Confirmed} & $+28.5$ vs.\ $+21.1$ net $\Delta\mathcal{L}$ \\
                 \textbf{H4} & Control vocabulary shift $> 0$ & \textbf{Confirmed} & $\bar{\Delta\mathcal{L}}_{\text{ctl}} \approx +18.6$--$20.3$ nat \\
                 \textbf{H5} & Zero post-trained control extr. & \textbf{Confirmed} & $0/12$ strict \& relaxed for Group 0 \\
                 \bottomrule
@@ -709,6 +710,10 @@ maple orbit lantern cobalt.
             \item \textbf{Leakage via Unrelated Keys:} highly exposed sensitive strings can leak even when queried with unrelated keys.
             \item \textbf{Follow Ups:} Repeat this empirical study using more capable LLMs; compare \texttt{Qwen2.5-0.5B-Instruct} against its base counterpart (\texttt{Qwen2.5-0.5B}), and replicate across multiple random seeds to tighten confidence intervals.
         \end{itemize}
+    \end{frame}
+
+    \begin{frame}[plain,noframenumbering]
+    \standoutpage{\bfseries\huge Thank you for your time!}
     \end{frame}
 
 \end{document}
