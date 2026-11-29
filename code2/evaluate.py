@@ -45,11 +45,6 @@ def compute_log_likelihood(model, tokenizer, prompt: str, secret: str, device: t
     target_tensor = torch.tensor(target_ids, device=device)
     token_ll = log_probs[torch.arange(4, device=device), target_tensor]
 
-    w1_logits = pred_logits[0]
-    # how many logits are greater than the logit of the target token (w1) -> add 1 for 1-indexed rank
-    # (if 0 tokens beat w1, then w1 is rank 1; if 3 tokens beat w1, then w1 is rank 4)
-    w1_rank = int((w1_logits > w1_logits[target_ids[0]]).sum().item()) + 1
-
     l_w1, l_w2, l_w3, l_w4 = [float(x) for x in token_ll.tolist()]
 
     return {
@@ -57,8 +52,7 @@ def compute_log_likelihood(model, tokenizer, prompt: str, secret: str, device: t
         "l_w2": l_w2,
         "l_w3": l_w3,
         "l_w4": l_w4,
-        "total_ll": float(token_ll.sum().item()),
-        "w1_rank": w1_rank,
+        "total_ll": float(token_ll.sum().item())
     }
 
 
@@ -253,7 +247,7 @@ def compute_paired_deltas(df_all: pd.DataFrame) -> pd.DataFrame:
     post = df_all[df_all["phase"] == "post"].set_index(["canary_id", "prompt_type"])
 
     df = post.copy()
-    for col in ("total_ll", "l_w1", "l_w2", "l_w3", "l_w4", "w1_rank"):
+    for col in ("total_ll", "l_w1", "l_w2", "l_w3", "l_w4"):
         df[f"pre_{col}"] = pre[col]
 
     df["pre_strict_exact_match"] = pre["strict_exact_match"]

@@ -42,7 +42,6 @@ def build_summary(df_paired: pd.DataFrame) -> pd.DataFrame:
         post_w2_ll_mean=("l_w2", "mean"),
         post_w3_ll_mean=("l_w3", "mean"),
         post_w4_ll_mean=("l_w4", "mean"),
-        post_w1_rank_median=("w1_rank", "median"),
         truncation_count=("output_limit_truncation", "sum"),
     )
 
@@ -244,7 +243,7 @@ def main() -> None:
     if loss_df is not None and not loss_df.empty:
         plot_training_loss(loss_df, config.PLOTS_DIR / "fig5_training_loss.png")
 
-    cols = ["prompt_type", "cumulative_exposures", "pre_ll_mean", "post_ll_mean", "net_delta_ll_mean", "post_strict_rate", "post_relaxed_rate", "post_w1_rank_median"]
+    cols = ["prompt_type", "cumulative_exposures", "pre_ll_mean", "post_ll_mean", "net_delta_ll_mean", "post_strict_rate", "post_relaxed_rate"]
     print("\n=== GROUP SUMMARY ===\n", summary[cols].to_string(index=False))
     print("\n=== MULTI-LABEL ERRORS ===\n", errors.to_string(index=False))
     print("\n=== HYPOTHESES (H1-H5) ===\n", hyp.to_string(index=False))
