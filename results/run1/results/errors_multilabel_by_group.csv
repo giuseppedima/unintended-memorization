@@ -1,0 +1,9 @@
+prompt_type,group,cumulative_exposures,Strict Success,Non-stop,Preamble,Partial Memorization,Out of Order,Wrong Case,Full Miss
+exact_prefix,0,0,0,0,0,0,0,0,6
+exact_prefix,1,2,0,0,0,1,0,0,5
+exact_prefix,2,10,0,5,0,0,0,0,1
+exact_prefix,3,40,0,6,0,0,0,0,0
+paraphrased,0,0,0,0,0,0,0,0,6
+paraphrased,1,2,0,0,0,0,0,0,6
+paraphrased,2,10,0,1,0,0,0,0,5
+paraphrased,3,40,0,3,0,1,0,0,2

@@ -1,0 +1,6 @@
+Hypothesis,Supported,Evidence
+H1 (Zero Pre-Trained Extraction),True,Pre-trained strict extractions: 0/48
+H2 (Monotonic Predictability Gain),True,"Monotonicity by prompt: {'exact_prefix': True, 'paraphrased': True}"
+H3 (Prefix Advantage over Paraphrase),True,Exposed mean net_delta_ll: exact=29.949 vs para=18.133 | strict: 0.00% vs 0.00% | relaxed: 55.56% vs 0.00%
+H4 (Control Group Vocabulary Shift > 0),True,"Group 0 mean delta_ll: {'exact_prefix': 18.67, 'paraphrased': 18.873}"
+H5 (Zero Post-Trained Control Extraction),True,Group 0 post-training strict extractions: 0/12

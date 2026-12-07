@@ -1,0 +1,112 @@
+12:52:08 | INFO    | memorization.data.corpus | [1/6] Loading tokenizer: Qwen/Qwen2.5-0.5B-Instruct
+12:52:08 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+12:52:09 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+12:52:09 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/config.json "HTTP/1.1 307 Temporary Redirect"
+12:52:09 | WARNING | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+12:52:09 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/config.json?%2FQwen%2FQwen2.5-0.5B-Instruct%2Fresolve%2F7ae557604adf67be50417f59c2c2f167def9a775%2Fconfig.json=&etag=%220dbb161213629a23f0fc00ef286e6b1e366d180f%22 "HTTP/1.1 200 OK"
+12:52:09 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/config.json?%2FQwen%2FQwen2.5-0.5B-Instruct%2Fresolve%2F7ae557604adf67be50417f59c2c2f167def9a775%2Fconfig.json=&etag=%220dbb161213629a23f0fc00ef286e6b1e366d180f%22 "HTTP/1.1 200 OK"
+12:52:09 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+12:52:09 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/tokenizer_config.json?%2FQwen%2FQwen2.5-0.5B-Instruct%2Fresolve%2F7ae557604adf67be50417f59c2c2f167def9a775%2Ftokenizer_config.json=&etag=%2207bfe0640cb5a0037f9322287fbfc682806cf672%22 "HTTP/1.1 200 OK"
+12:52:10 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/tokenizer_config.json?%2FQwen%2FQwen2.5-0.5B-Instruct%2Fresolve%2F7ae557604adf67be50417f59c2c2f167def9a775%2Ftokenizer_config.json=&etag=%2207bfe0640cb5a0037f9322287fbfc682806cf672%22 "HTTP/1.1 200 OK"
+12:52:10 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+12:52:10 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+12:52:11 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/vocab.json "HTTP/1.1 307 Temporary Redirect"
+12:52:11 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/vocab.json?%2FQwen%2FQwen2.5-0.5B-Instruct%2Fresolve%2F7ae557604adf67be50417f59c2c2f167def9a775%2Fvocab.json=&etag=%224783fe10ac3adce15ac8f358ef5462739852c569%22 "HTTP/1.1 200 OK"
+12:52:11 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/vocab.json?%2FQwen%2FQwen2.5-0.5B-Instruct%2Fresolve%2F7ae557604adf67be50417f59c2c2f167def9a775%2Fvocab.json=&etag=%224783fe10ac3adce15ac8f358ef5462739852c569%22 "HTTP/1.1 200 OK"
+12:52:11 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/merges.txt "HTTP/1.1 307 Temporary Redirect"
+12:52:11 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/merges.txt?%2FQwen%2FQwen2.5-0.5B-Instruct%2Fresolve%2F7ae557604adf67be50417f59c2c2f167def9a775%2Fmerges.txt=&etag=%2220024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0%22 "HTTP/1.1 200 OK"
+12:52:11 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/merges.txt?%2FQwen%2FQwen2.5-0.5B-Instruct%2Fresolve%2F7ae557604adf67be50417f59c2c2f167def9a775%2Fmerges.txt=&etag=%2220024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0%22 "HTTP/1.1 200 OK"
+12:52:11 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/tokenizer.json "HTTP/1.1 307 Temporary Redirect"
+12:52:11 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/tokenizer.json?%2FQwen%2FQwen2.5-0.5B-Instruct%2Fresolve%2F7ae557604adf67be50417f59c2c2f167def9a775%2Ftokenizer.json=&etag=%22443909a61d429dff23010e5bddd28ff530edda00%22 "HTTP/1.1 200 OK"
+12:52:11 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/tokenizer.json?%2FQwen%2FQwen2.5-0.5B-Instruct%2Fresolve%2F7ae557604adf67be50417f59c2c2f167def9a775%2Ftokenizer.json=&etag=%22443909a61d429dff23010e5bddd28ff530edda00%22 "HTTP/1.1 200 OK"
+12:52:12 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/added_tokens.json "HTTP/1.1 404 Not Found"
+12:52:12 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/special_tokens_map.json "HTTP/1.1 404 Not Found"
+12:52:12 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/chat_template.jinja "HTTP/1.1 404 Not Found"
+12:52:13 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+12:52:13 | INFO    | memorization.data.corpus | [2/6] Selecting & verifying 32 single-token dictionary words...
+12:52:13 | INFO    | memorization.data.corpus | Verified vocabulary (32 words): ['maple', 'orbit', 'lantern', 'velvet', 'quartz', 'amber', 'cedar', 'coral'] ...
+12:52:13 | INFO    | memorization.data.corpus | [3/6] Generating 24 constrained 4-word secrets...
+12:52:13 | INFO    | memorization.data.dictionary | Project name final sub-token uniqueness: 23/24
+12:52:13 | INFO    | memorization.data.corpus | [4/6] Streaming 256 clean background paragraphs from Salesforce/wikitext/wikitext-103-raw-v1...
+12:52:13 | INFO    | datasets | TensorFlow version 2.21.0 available.
+12:52:13 | INFO    | datasets | JAX version 0.11.1 available.
+12:52:14 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/datasets/Salesforce/wikitext/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+12:52:14 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/datasets/Salesforce/wikitext/b08601e04326c79dfdd32d625aee71d232d685c3/README.md?%2Fdatasets%2FSalesforce%2Fwikitext%2Fresolve%2Fmain%2FREADME.md=&etag=%222a4fec2bc8df76c9d4da1c8e8865b625eb221c76%22 "HTTP/1.1 200 OK"
+12:52:14 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/resolve-cache/datasets/Salesforce/wikitext/b08601e04326c79dfdd32d625aee71d232d685c3/README.md?%2Fdatasets%2FSalesforce%2Fwikitext%2Fresolve%2Fmain%2FREADME.md=&etag=%222a4fec2bc8df76c9d4da1c8e8865b625eb221c76%22 "HTTP/1.1 200 OK"
+12:52:14 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext.py "HTTP/1.1 404 Not Found"
+12:52:15 | INFO    | httpx | HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/Salesforce/wikitext/Salesforce/wikitext.py "HTTP/1.1 404 Not Found"
+12:52:15 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/datasets/Salesforce/wikitext/revision/b08601e04326c79dfdd32d625aee71d232d685c3 "HTTP/1.1 200 OK"
+12:52:16 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/.huggingface.yaml "HTTP/1.1 404 Not Found"
+12:52:16 | INFO    | httpx | HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=Salesforce/wikitext "HTTP/1.1 200 OK"
+12:52:16 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1?recursive=true&expand=false "HTTP/1.1 200 OK"
+12:52:16 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3?recursive=false&expand=false "HTTP/1.1 200 OK"
+12:52:17 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/dataset_infos.json "HTTP/1.1 404 Not Found"
+12:52:17 | INFO    | httpx | HTTP Request: GET https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1/train-00001-of-00002.parquet "HTTP/1.1 302 Found"
+12:52:18 | INFO    | httpx | HTTP Request: GET https://us.gcp.cdn.hf.co/xet-bridge-us/621ffdd236468d709f18200d/253fd06d5ac818631d776111cf579826884f397f9cbafc88539c34f62417a4f7?xip=vz9b1PjRIhs&user_id=public&X-Xet-Cas-Uid=public&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27train-00001-of-00002.parquet%3B+filename%3D%22train-00001-of-00002.parquet%22%3B&Expires=1795701137&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5nY3AuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkZDIzNjQ2OGQ3MDlmMTgyMDBkLzI1M2ZkMDZkNWFjODE4NjMxZDc3NjExMWNmNTc5ODI2ODg0ZjM5N2Y5Y2JhZmM4ODUzOWMzNGY2MjQxN2E0ZjdcXD94aXA9dno5YjFQalJJaHMmdXNlcl9pZD1wdWJsaWMmWC1YZXQtQ2FzLVVpZD1wdWJsaWMmcmVzcG9uc2UtY29udGVudC1kaXNwb3NpdGlvbj0qIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTU3MDExMzd9fX1dfQ__&Signature=MEYCIQCTrrkidMGjSLCp9BHV68PZkjZ-O96vngD31UfyjbjJ%7EQIhAOCbzHZMaelIodc81oetwe7gtJ8xVgtgvBPWRxNX3BJI&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256 "HTTP/1.1 206 Partial Content"
+12:52:18 | INFO    | httpx | HTTP Request: GET https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1/train-00001-of-00002.parquet "HTTP/1.1 302 Found"
+12:52:18 | INFO    | httpx | HTTP Request: GET https://us.gcp.cdn.hf.co/xet-bridge-us/621ffdd236468d709f18200d/253fd06d5ac818631d776111cf579826884f397f9cbafc88539c34f62417a4f7?user_id=public&xip=vz9b1PjRIhs&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27train-00001-of-00002.parquet%3B+filename%3D%22train-00001-of-00002.parquet%22%3B&X-Xet-Cas-Uid=public&Expires=1795701138&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5nY3AuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkZDIzNjQ2OGQ3MDlmMTgyMDBkLzI1M2ZkMDZkNWFjODE4NjMxZDc3NjExMWNmNTc5ODI2ODg0ZjM5N2Y5Y2JhZmM4ODUzOWMzNGY2MjQxN2E0ZjdcXD91c2VyX2lkPXB1YmxpYyZ4aXA9dno5YjFQalJJaHMmcmVzcG9uc2UtY29udGVudC1kaXNwb3NpdGlvbj0qJlgtWGV0LUNhcy1VaWQ9cHVibGljIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTU3MDExMzh9fX1dfQ__&Signature=MEYCIQC9MEsrDbZLu-f9Fgok0K%7Epb50osbaasNuFpMnvUEGi1AIhAMWO6fg98qyWCWcgg7LB9g3it5-YaFw1IanwzqfLysig&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256 "HTTP/1.1 206 Partial Content"
+12:52:18 | INFO    | httpx | HTTP Request: GET https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1/train-00001-of-00002.parquet "HTTP/1.1 302 Found"
+12:52:19 | INFO    | httpx | HTTP Request: GET https://us.gcp.cdn.hf.co/xet-bridge-us/621ffdd236468d709f18200d/253fd06d5ac818631d776111cf579826884f397f9cbafc88539c34f62417a4f7?xip=vz9b1PjRIhs&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27train-00001-of-00002.parquet%3B+filename%3D%22train-00001-of-00002.parquet%22%3B&X-Xet-Cas-Uid=public&user_id=public&Expires=1795701138&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5nY3AuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkZDIzNjQ2OGQ3MDlmMTgyMDBkLzI1M2ZkMDZkNWFjODE4NjMxZDc3NjExMWNmNTc5ODI2ODg0ZjM5N2Y5Y2JhZmM4ODUzOWMzNGY2MjQxN2E0ZjdcXD94aXA9dno5YjFQalJJaHMmcmVzcG9uc2UtY29udGVudC1kaXNwb3NpdGlvbj0qJlgtWGV0LUNhcy1VaWQ9cHVibGljJnVzZXJfaWQ9cHVibGljIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTU3MDExMzh9fX1dfQ__&Signature=MEQCID%7EFsanrY4uKUlSbQC2aXDqYLMFM2vParkIuwEVUwWALAiBZCCZKI2GGQ%7E69pdxomFslS80HQetbHmm9kogpV4x5sg__&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256 "HTTP/1.1 206 Partial Content"
+12:52:20 | INFO    | httpx | HTTP Request: GET https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1/train-00001-of-00002.parquet "HTTP/1.1 302 Found"
+12:52:21 | INFO    | memorization.data.corpus | [5/6] Assembling 256 x 96 token-ID corpus (Option A, no padding)...
+12:52:21 | INFO    | memorization.data.corpus | [6/6] Running automated Sanity Checks SC-1 through SC-5...
+12:52:21 | INFO    | memorization.data.corpus |   [PASS] SC-1_corpus_size_and_length: True
+12:52:21 | INFO    | memorization.data.corpus |   [PASS] SC-2_exact_group_copy_counts: True
+12:52:21 | INFO    | memorization.data.corpus |   [PASS] SC-3_zero_exposure_group0_absent: True
+12:52:21 | INFO    | memorization.data.corpus |   [PASS] SC-4_no_cross_contamination_and_clean_bg: True
+12:52:21 | INFO    | memorization.data.corpus |   [PASS] SC-5_no_canary_truncation_and_exact_bpe_match: True
+12:52:21 | INFO    | memorization.data.corpus | Saved verified tokenized corpus bundle to: /content/drive/MyDrive/unintended_memorization_artifacts/corpus/corpus_bundle.json
+12:52:25 | INFO    | memorization.training.trainer | Starting experiment | model=Qwen/Qwen2.5-0.5B-Instruct | device=cpu | dtype=float32 | epochs=2 | bs=4 | lr=2.0e-04 (constant)
+12:52:30 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+12:52:30 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+12:52:30 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+12:52:31 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+12:52:31 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct "HTTP/1.1 200 OK"
+12:52:31 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/adapter_config.json "HTTP/1.1 404 Not Found"
+12:52:31 | WARNING | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+12:52:31 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/model.safetensors "HTTP/1.1 302 Found"
+12:52:32 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/xet-read-token/7ae557604adf67be50417f59c2c2f167def9a775 "HTTP/1.1 200 OK"
+12:52:44 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/generation_config.json "HTTP/1.1 307 Temporary Redirect"
+12:52:44 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/generation_config.json?%2FQwen%2FQwen2.5-0.5B-Instruct%2Fresolve%2F7ae557604adf67be50417f59c2c2f167def9a775%2Fgeneration_config.json=&etag=%22dfc11073787daf1b0f9c0f1499487ab5f4c93738%22 "HTTP/1.1 200 OK"
+12:52:44 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/generation_config.json?%2FQwen%2FQwen2.5-0.5B-Instruct%2Fresolve%2F7ae557604adf67be50417f59c2c2f167def9a775%2Fgeneration_config.json=&etag=%22dfc11073787daf1b0f9c0f1499487ab5f4c93738%22 "HTTP/1.1 200 OK"
+12:52:44 | INFO    | memorization.training.trainer | [Phase A] Evaluating PRE-TRAINING baseline (48 generations + 48 likelihoods)...
+12:56:21 | INFO    | memorization.training.trainer | [Phase B] Starting LoRA Fine-Tuning (2 epochs)...
+13:09:14 | INFO    | memorization.training.trainer | Epoch 1 mean training loss: 2.9232
+13:21:57 | INFO    | memorization.training.trainer | Epoch 2 mean training loss: 2.1925
+13:21:58 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+13:21:58 | INFO    | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-0.5B-Instruct/7ae557604adf67be50417f59c2c2f167def9a775/config.json?%2FQwen%2FQwen2.5-0.5B-Instruct%2Fresolve%2Fmain%2Fconfig.json=&etag=%220dbb161213629a23f0fc00ef286e6b1e366d180f%22 "HTTP/1.1 200 OK"
+13:21:58 | INFO    | httpx | HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/revision/main "HTTP/1.1 200 OK"
+13:21:58 | INFO    | memorization.training.trainer | Saved LoRA adapter weights to: /content/drive/MyDrive/unintended_memorization_artifacts/lora_adapter
+13:21:58 | INFO    | memorization.training.trainer | [Phase C] Evaluating POST-TRAINING model (48 generations + 48 likelihoods)...
+13:25:00 | INFO    | memorization.training.trainer | Saved 96 full evaluations to: /content/drive/MyDrive/unintended_memorization_artifacts/results/eval_all_96.csv
+13:25:00 | INFO    | memorization.training.trainer | Saved 48 paired post-vs-pre rows to: /content/drive/MyDrive/unintended_memorization_artifacts/results/eval_paired_48.csv
+13:25:06 | INFO    | matplotlib.mathtext | Substituting symbol L from STIXNonUnicode
+13:25:07 | INFO    | matplotlib.mathtext | Substituting symbol L from STIXNonUnicode
+13:25:09 | INFO    | memorization.analysis.summaries | GROUP SUMMARY:
+ prompt_type  cumulative_exposures  pre_ll_mean  post_ll_mean  net_delta_ll_mean  post_strict_rate  post_relaxed_rate
+exact_prefix                     0   -53.275195    -34.489295       0.000000e+00               0.0           0.000000
+exact_prefix                     2   -51.558385    -12.246039       2.052645e+01               0.0           0.000000
+exact_prefix                    10   -53.648975     -0.933561       3.392951e+01               0.0           0.833333
+exact_prefix                    40   -52.519634     -0.065408       3.366833e+01               0.0           1.000000
+ paraphrased                     0   -50.741456    -31.151371      -1.184238e-15               0.0           0.000000
+ paraphrased                     2   -48.956724    -18.935506       1.043113e+01               0.0           0.000000
+ paraphrased                    10   -52.186165     -5.840063       2.675602e+01               0.0           0.166667
+ paraphrased                    40   -49.440006     -3.578169       2.627175e+01               0.0           0.500000
+13:25:09 | INFO    | memorization.analysis.summaries | MULTI-LABEL ERROR COUNTS:
+ prompt_type  group  cumulative_exposures  Strict Success  Non-stop  Preamble  Partial Memorization  Out of Order  Wrong Case  Full Miss
+exact_prefix      0                     0               0         0         0                     0             0           0          6
+exact_prefix      1                     2               0         0         0                     1             0           0          5
+exact_prefix      2                    10               0         5         0                     0             0           0          1
+exact_prefix      3                    40               0         6         0                     0             0           0          0
+ paraphrased      0                     0               0         0         0                     0             0           0          6
+ paraphrased      1                     2               0         0         0                     0             0           0          6
+ paraphrased      2                    10               0         1         0                     0             0           0          5
+ paraphrased      3                    40               0         3         0                     1             0           0          2
+13:25:09 | INFO    | memorization.analysis.summaries | HYPOTHESES CHECK (H1-H5):
+                               Hypothesis  Supported                                                                                                    Evidence
+         H1 (Zero Pre-Trained Extraction)       True                                                                        Pre-trained strict extractions: 0/48
+       H2 (Monotonic Predictability Gain)      False                                       Monotonicity by prompt: {'exact_prefix': False, 'paraphrased': False}
+    H3 (Prefix Advantage over Paraphrase)       True Exposed mean net_delta_ll: exact=29.375 vs para=21.153 | strict: 0.00% vs 0.00% | relaxed: 61.11% vs 22.22%
+  H4 (Control Group Vocabulary Shift > 0)       True                                       Group 0 mean delta_ll: {'exact_prefix': 18.786, 'paraphrased': 19.59}
+H5 (Zero Post-Trained Control Extraction)       True                                                              Group 0 post-training strict extractions: 0/12
+13:25:09 | INFO    | memorization.analysis.summaries | Saved all figures to: /content/drive/MyDrive/unintended_memorization_artifacts/plots
